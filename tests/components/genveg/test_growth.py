@@ -268,8 +268,8 @@ def test_save_plant_output(growth_obj, example_plant_array):
         ],
     )
     pd_out = gro_obj.record_plants.dataset.to_dataframe()
-    assert pd_out.index[-1][0] == rel_time
+    assert pd_out.index[-1][1] == rel_time
     columns = list(pd_out.columns)
     for col_name in columns:
         for plant in range(8):
-            assert pd_out.loc[194, plant][col_name] == pd_out.loc[200, plant][col_name]
+            assert pd_out.loc[plant, 194][col_name] == pd_out.loc[plant, 200][col_name]
